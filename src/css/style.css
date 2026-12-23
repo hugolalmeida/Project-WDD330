@@ -30,8 +30,21 @@
   );
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
 body {
   margin: 0px;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
 }
 
 /* HEADER */
@@ -41,15 +54,23 @@ header {
 .topnav {
   position: fixed;
   top: 0;
+  left: 0;
   display: flex;
-  overflow: hidden;
+  flex-wrap: nowrap;
+  overflow: visible;
   align-items: center;
   justify-content: center;
   background-color: black;
   box-shadow: 5px 5px 10px #333;
   width: 100%;
-  height: 60px;
-  z-index: 1;
+  min-height: 60px;
+  height: auto;
+  z-index: 20;
+  padding: 4px 8px;
+}
+
+.topnav > div {
+  flex-shrink: 0;
 }
 
 .logo {
@@ -66,16 +87,18 @@ header {
 }
 
 .navbars {
-  margin-left: 20px;
-  margin-right: 20px;
+  margin-left: 8px;
+  margin-right: 8px;
 }
 
 .navbars a {
   color: #f2f2f2;
   text-align: center;
   text-decoration: none;
-  padding: 20px 70px 20px 70px;
+  padding: 16px 18px;
   font-size: 17px;
+  white-space: nowrap;
+  display: inline-block;
   transition: background-color 0.3s;
 }
 
@@ -89,6 +112,8 @@ header {
 .home-grid {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
+  width: 100%;
+  max-width: 100%;
 }
 /* SLIDE-IMG SECTION */
 .img-section {
@@ -97,12 +122,17 @@ header {
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   /* background-color: #bbb; */
-  height: 500px;
+  min-height: 500px;
+  height: auto;
   place-items: center;
   background-image: url("../public/images/image.png");
-  margin-top: 4%;
-  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  margin-top: 60px;
+  z-index: 0;
   box-shadow: 5px 5px 10px #333;
+  width: 100%;
+  padding: 16px 8px;
 }
 
 /* * {box-sizing:border-box} */
@@ -126,7 +156,8 @@ header {
 /* Slideshow container */
 .slideshow-container {
   grid-column: 4/8;
-  z-index: -1;
+  z-index: 1;
+  max-width: 100%;
   /* margin: auto; */
 }
 
@@ -136,6 +167,8 @@ header {
 }
 .mySlides img {
   width: 300px;
+  max-width: 100%;
+  height: auto;
   border-radius: 20px;
   box-shadow: 5px 5px 10px black;
 }
@@ -166,8 +199,10 @@ header {
 }
 
 .intro-img {
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
   height: 300px;
+  object-fit: cover;
   align-self: center;
   border-radius: 20px;
   margin: 0px;
@@ -179,15 +214,19 @@ header {
   perspective: 130rem;
   text-align: center;
   width: 400px;
+  max-width: calc(100% - 24px);
   height: 640px;
   margin: 20px;
+  position: relative;
 }
 .card-side1 {
   perspective: 130rem;
   text-align: center;
   width: 400px;
+  max-width: calc(100% - 24px);
   height: 640px;
   margin: 20px;
+  position: relative;
 }
 .welcome-banner1 {
   position: absolute;
@@ -197,9 +236,10 @@ header {
   transition: all ease 0.5s;
   border-radius: 20px;
   text-align: center;
-  width: 400px;
+  width: 100%;
   height: 640px;
   background: var(--colorGold);
+  overflow: auto;
   /* background-image: url("../public/images/gold-gradient-background.png"); */
 }
 .welcome-banner1:hover {
@@ -214,9 +254,10 @@ header {
 
   border-radius: 20px;
   text-align: center;
-  width: 400px;
+  width: 100%;
   height: 640px;
   background: var(--colorGold);
+  overflow: auto;
   /* background-image: url("../public/images/gold-gradient-background.png"); */
   transition: all 0.8s ease;
   backface-visibility: hidden;
@@ -236,8 +277,13 @@ header {
   transform: rotateY(180deg);
 }
 
-.card-side:hover .welcome-banner.back {
+.card-side:hover .welcome-banner.back,
+.card-side.is-flipped .welcome-banner.back {
   transform: rotateY(0deg);
+}
+
+.card-side.is-flipped .welcome-banner.front {
+  transform: rotateY(180deg);
 }
 /* BUTTON CREATE */
 .button-55 {
@@ -346,9 +392,12 @@ header {
 /* FOOTER */
 footer {
   background-color: black;
-  padding: 0.5px;
+  padding: 8px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
+  gap: 8px;
   z-index: 1;
   width: 100%;
   margin: 0px;
@@ -365,6 +414,10 @@ footer {
 .sci {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
 }
 
 .sci li {
@@ -396,14 +449,16 @@ footer {
 /* FIGHTING STYLE PAGE */
 .fight-img {
   width: 440px;
-  height: 312px;
+  max-width: 100%;
+  height: auto;
   border-radius: 20px;
   margin: 20px;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 .fight-img1 {
-  width: 440px;
-  height: 312px;
+  width: min(380px, 42%);
+  max-width: 100%;
+  height: auto;
   border-radius: 20px;
   margin: 20px;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
@@ -412,7 +467,9 @@ footer {
 #fighting-styles {
   grid-column: 2/10;
   margin: 20px;
-  margin-top: 6%;
+  margin-top: 80px;
+  width: auto;
+  max-width: 100%;
 }
 .fighting-section,
 .fighting-section1,
@@ -422,8 +479,10 @@ footer {
   border-radius: 20px;
   margin-top: 20px;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
-  height: 420px;
+  min-height: 420px;
+  height: auto;
   background: var(--colorGold);
+  max-width: 100%;
 }
 /* .fighting-section {
   background-color: red;
@@ -443,11 +502,14 @@ HAKI PAGE */
   display: grid;
   grid-template-columns: repeat(10, 1fr);
   margin: 20px;
-  margin-top: 6%;
+  margin-top: 80px;
+  max-width: 100%;
 }
 .side-img {
   width: 100%;
-  height: 312px;
+  height: auto;
+  max-height: 312px;
+  object-fit: cover;
   border-radius: 20px;
 }
 .side-card {
@@ -475,6 +537,24 @@ hr {
   flex-direction: column;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
   background: var(--colorGold);
+  overflow: hidden;
+  padding: 12px 16px 20px;
+  max-width: 100%;
+}
+
+.haki-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+.haki-card::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.haki-card .home-text {
+  overflow-wrap: break-word;
 }
 
 .haki-banner {
@@ -495,15 +575,22 @@ hr {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  margin-top: 6%;
+  align-items: stretch;
+  margin-top: 80px;
+  width: 100%;
+}
+.level-section {
+  display: flex;
+  justify-content: center;
 }
 .card-side2 {
   perspective: 130rem;
   text-align: center;
   width: 400px;
+  max-width: calc(100vw - 32px);
   height: 720px;
   margin: 20px;
+  position: relative;
 }
 .level-banner {
   position: absolute;
@@ -513,9 +600,10 @@ hr {
   transition: all ease 0.5s;
   border-radius: 20px;
   text-align: center;
-  width: 400px;
+  width: 100%;
   height: 720px;
   background: var(--colorGold);
+  overflow: auto;
   /* background-image: url("../public/images/gold-gradient-background.png"); */
 }
 .level-banner:hover {
@@ -529,17 +617,21 @@ hr {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-top: 6%;
+  margin-top: 80px;
   grid-column: 2/10;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 12px;
 }
 .slide-container {
   max-width: 1120px;
   width: 100%;
   padding: 40px 0;
   background-image: var(--saphireBackground);
-  margin: 20px;
+  margin: 20px 0;
   border-radius: 20px;
   box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
 }
 .slide-content {
   margin: 0 90px;
@@ -674,7 +766,7 @@ CREATE PAGE */
   background-image: var(--saphireBackground);
 }
 .create-background {
-  margin-top: 3%;
+  margin-top: 80px;
   grid-column: 1/11;
   display: flex;
   flex-direction: column;
@@ -682,6 +774,16 @@ CREATE PAGE */
   justify-items: center;
   align-items: center;
   justify-self: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 12px;
+}
+.create-background form {
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 .berry-icon {
   width: 16px;
@@ -708,6 +810,7 @@ CREATE PAGE */
 .welcome-build {
   border: solid 5px gray;
   width: 700px;
+  max-width: 100%;
   text-align: center;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
 }
@@ -769,6 +872,7 @@ CREATE PAGE */
 }
 .build-section {
   width: 500px;
+  max-width: 100%;
   background: var(--colorGold);
   align-content: center;
   display: flex;
@@ -776,10 +880,12 @@ CREATE PAGE */
   justify-content: center;
   align-items: center;
   font-family: "kalam";
-  height: 400px;
+  min-height: 400px;
+  height: auto;
   margin-bottom: 50px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
   border-radius: 20px;
+  padding: 16px;
 }
 
 #name {
@@ -1039,6 +1145,7 @@ CREATE PAGE */
 .zoam-section {
   background: var(--colorGold);
   width: 1000px;
+  max-width: 100%;
   border-radius: 20px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
   margin-bottom: 40px;
@@ -1047,6 +1154,7 @@ CREATE PAGE */
 .profession-section {
   background: var(--colorGold);
   width: 1000px;
+  max-width: 100%;
   border-radius: 20px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
   margin-bottom: 40px;
@@ -1108,6 +1216,7 @@ input[type="radio"][id^="myCheckboxf"] {
 .haki-div {
   background: var(--colorGold);
   width: 1000px;
+  max-width: 100%;
   border-radius: 20px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
   margin-bottom: 40px;
@@ -1181,6 +1290,8 @@ input[type="radio"][id^="myCheckboxf"] {
 .check-img img {
   height: 150px;
   width: 400px;
+  max-width: 100%;
+  object-fit: contain;
   transition-duration: 0.2s;
   transform-origin: 50% 50%;
 }
@@ -1205,7 +1316,9 @@ input[type="radio"][id^="myCheckboxf"] {
   margin-top: 100px;
   background: var(--colorGold);
   width: 600px;
-  height: 90%;
+  max-width: calc(100% - 24px);
+  height: auto;
+  min-height: 420px;
   margin-right: 20px;
   border-radius: 20px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
@@ -1213,6 +1326,7 @@ input[type="radio"][id^="myCheckboxf"] {
   display: flex;
   flex-direction: column;
   text-align: center;
+  padding-bottom: 16px;
 }
 
 #name-gender,
@@ -1256,7 +1370,9 @@ hr {
   margin-top: 100px;
   background: var(--colorGold);
   width: 600px;
-  height: 90%;
+  max-width: calc(100% - 24px);
+  height: auto;
+  min-height: 420px;
   margin-left: 20px;
   border-radius: 20px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
@@ -1265,62 +1381,232 @@ hr {
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
+  padding-bottom: 16px;
 }
 .level-img {
   width: 500px;
+  max-width: 100%;
   margin-top: 20px;
 
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
 }
 .level-pic {
   width: 300px;
+  max-width: 100%;
+  height: auto;
   align-self: first baseline;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 .level-picture {
   width: 100px;
+  max-width: 100%;
   box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
 }
 .level-desc {
   margin-top: 20px;
   width: 400px;
+  max-width: 100%;
+  padding: 0 16px;
+}
+
+.about-card {
+  grid-column: 2/10;
+  margin: 100px auto 40px;
+  width: min(700px, calc(100% - 32px));
+  background: var(--colorGold);
+  border-radius: 20px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  text-align: center;
+  padding: 24px 16px 32px;
+}
+
+.gender-choice {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+@media screen and (max-width: 1200px) {
+  .navbars {
+    margin-left: 4px;
+    margin-right: 4px;
+  }
+  .navbars a {
+    padding: 14px 10px;
+    font-size: 15px;
+  }
+  .fight-img {
+    width: min(440px, 42%);
+  }
+  .fight-img1 {
+    width: min(340px, 40%);
+  }
+}
+
+@media screen and (max-width: 980px) {
+  .topnav {
+    position: sticky;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 2px;
+    padding: 8px 6px 10px;
+  }
+  .navbars a {
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+  .img-section,
+  #fighting-styles,
+  .haki-section,
+  .card1,
+  .home-flex,
+  .create-background {
+    margin-top: 12px;
+  }
+  .sheet,
+  .char-level {
+    margin-top: 24px;
+  }
+  .about-card {
+    margin-top: 24px;
+    grid-column: 1/11;
+  }
+  #fighting-styles,
+  .home-flex {
+    grid-column: 1/11;
+    margin-left: 12px;
+    margin-right: 12px;
+    width: auto;
+    max-width: none;
+  }
+  .fighting-section,
+  .fighting-section1,
+  .fighting-section2 {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 12px;
+  }
+  .fight-img,
+  .fight-img1 {
+    width: min(440px, calc(100% - 32px));
+    float: none;
+    margin: 16px auto;
+  }
+  .haki-section {
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+  .side-card {
+    grid-column: 1/11;
+    grid-row: auto;
+    height: auto;
+    margin-left: 0;
+    margin-bottom: 12px;
+  }
+  .haki-banner,
+  .haki-banner1,
+  .haki-banner2 {
+    grid-column: 1/11;
+    grid-row: auto;
+    margin-top: 10px;
+  }
+  .fight-img1 {
+    width: min(440px, calc(100% - 24px));
+  }
+  .sheet,
+  .char-level {
+    width: min(600px, calc(100% - 24px));
+    grid-column: 1/11;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .char-level {
+    grid-row: auto;
+  }
+  #name-gender,
+  .sheet-sections {
+    margin-left: 16px;
+    margin-right: 16px;
+    flex-wrap: wrap;
+  }
 }
 
 @media screen and (max-width: 769px) {
   .slide-content {
-    margin: 0 71px;
+    margin: 0 48px;
   }
-  .swiper-navBtn {
-    display: none;
+  .img-section {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 20px 12px 28px;
+  }
+  #impact-tittle,
+  #impact-tittle1,
+  .slideshow-container {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  #impact-tittle,
+  #impact-tittle1 {
+    font-size: 1.6rem;
+    padding: 0 8px;
+  }
+  .mySlides img {
+    width: min(300px, 80vw);
+  }
+  .card-side,
+  .card-side1,
+  .card-side2 {
+    width: min(400px, calc(100vw - 32px));
+    height: auto;
+    min-height: 560px;
+    margin-left: 12px;
+    margin-right: 12px;
+  }
+  .welcome-banner,
+  .welcome-banner1,
+  .level-banner {
+    height: 100%;
+    min-height: 560px;
+  }
+  .level-banner {
+    min-height: 640px;
+  }
+  .card-side2 {
+    min-height: 640px;
+  }
+  .intro-img {
+    height: auto;
+    max-height: 300px;
   }
 }
+
 @media screen and (max-width: 568px) {
   .slide-content {
-    margin: 0 63px;
+    margin: 0 36px;
   }
-  .welcome-build {
-    width: 300px;
-  }
-  .build-section {
-    width: 300px;
-    height: 350px;
-  }
+  .welcome-build,
+  .build-section,
   .race-section,
-  .profession-section {
-    width: 300px;
-    flex-wrap: wrap;
-    justify-content: center;
-    justify-items: center;
-  }
+  .profession-section,
   .style-section,
-  .haki-div {
-    width: 300px;
-  }
+  .haki-div,
   .paramecia-section,
   .logia-section,
   .zoam-section {
-    width: 300px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .race-section,
+  .profession-section {
+    flex-wrap: wrap;
+    justify-content: center;
+    justify-items: center;
   }
   .hakis {
     flex-direction: column;
@@ -1330,34 +1616,46 @@ hr {
   .haki-type {
     align-items: center;
   }
-  .sheet {
-    width: 100%;
-    grid-column: 1/11;
-    margin-right: 0px;
+  .check-img img {
+    width: min(400px, 78vw);
+    height: auto;
   }
+  .race-card label img,
+  .profession-card label img,
+  .style-card label img,
+  .paramecia-card label img,
+  .logia-card label img,
+  .zoam-card label img {
+    width: min(200px, 70vw);
+    height: auto;
+  }
+  .sheet,
   .char-level {
-    width: 100%;
+    width: calc(100% - 16px);
     grid-column: 1/11;
-    grid-row: 2/3;
-    margin-left: 0px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #name-gender,
+  .sheet-sections {
+    flex-direction: column;
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+  .align,
+  .align1 {
+    width: 100%;
   }
   .topnav {
-    height: 20%;
-    position: relative;
+    height: auto;
+    position: sticky;
   }
-  /* .logo{
-    display: none;
-  } */
   .navbars a {
-    padding: 2px;
-    font-size: 10px;
+    padding: 8px 8px;
+    font-size: 14px;
   }
   #fighting-styles {
     grid-column: 1/11;
-  }
-  .fight-img,
-  .fight-img1 {
-    display: none;
   }
   .fighting-section,
   .fighting-section1,
@@ -1370,38 +1668,52 @@ hr {
   }
   .side-card {
     grid-column: 1/11;
-    grid-row: 1/2;
+    grid-row: auto;
     height: auto;
     margin-left: 0px;
   }
   .haki-banner {
     grid-column: 1/11;
-    grid-row: 2/3;
+    grid-row: auto;
     margin-top: 10px;
   }
   .haki-banner1 {
     grid-column: 1/11;
-    grid-row: 3/4;
+    grid-row: auto;
   }
   .haki-banner2 {
     grid-column: 1/11;
-    grid-row: 4/5;
-  }
-  .side-img {
-    display: none;
+    grid-row: auto;
   }
   .img-section {
     display: flex;
     flex-direction: column;
+    align-items: center;
     height: auto;
   }
   .slideshow-container {
-    display: none;
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+  .card .face,
+  .card .face.face1,
+  .card .face.face2 {
+    width: min(300px, 78vw);
   }
 }
+
 @media screen and (max-width: 400px) {
   .slide-content {
-    margin: 0 38px;
+    margin: 0 28px;
+  }
+  .navbars a {
+    font-size: 13px;
+    padding: 7px 6px;
+  }
+  #impact-tittle,
+  #impact-tittle1 {
+    font-size: 1.35rem;
   }
 }
 @media screen and (max-width: 325px) {

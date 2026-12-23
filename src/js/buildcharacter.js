@@ -3,6 +3,13 @@ import { setLocalStorage } from "./util.mjs";
 
 loadHeaderFooter().then();
 
+const buildForm = document.querySelector("form");
+if (buildForm) {
+  buildForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+  });
+}
+
 const path = "../json/race.json";
 const path1 = "../json/akumanomi.json";
 // BUTTONS////////
@@ -373,7 +380,7 @@ function genderTemplate() {
                 </label>
             </div>
         </div>
-        <button class="next">Next</button>
+        <button class="next" type="button">Next</button>
  `;
 
   return gender;

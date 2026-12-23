@@ -24,16 +24,18 @@ let profList = getLocalStorage("profession");
 let hakiList = getLocalStorage("hakis");
 let hakiLevelList = getLocalStorage("haki-level");
 
-userName.textContent = getLocalStorage("user-name");
-userGender.textContent = getLocalStorage("gender");
-userRace.textContent = getLocalStorage("race");
-akumaNoMi.textContent = getLocalStorage("akuma-no-mi");
-model.textContent = getLocalStorage("model");
-fStyle.textContent = getLocalStorage("style");
-userProfession.textContent = profList.join(" | ");
-haki.textContent = hakiList.join(" | ");
-hakiLevel.textContent = hakiLevelList.join(" | ");
-let totalPower = sumList(powerList);
+userName.textContent = getLocalStorage("user-name") || "";
+userGender.textContent = getLocalStorage("gender") || "";
+userRace.textContent = getLocalStorage("race") || "";
+akumaNoMi.textContent = getLocalStorage("akuma-no-mi") || "";
+model.textContent = getLocalStorage("model") || "";
+fStyle.textContent = getLocalStorage("style") || "";
+userProfession.textContent = Array.isArray(profList) ? profList.join(" | ") : "";
+haki.textContent = Array.isArray(hakiList) ? hakiList.join(" | ") : "";
+hakiLevel.textContent = Array.isArray(hakiLevelList)
+  ? hakiLevelList.join(" | ")
+  : "";
+let totalPower = sumList(Array.isArray(powerList) ? powerList : []);
 userPower.textContent = totalPower;
 
 fetch(path)
