@@ -15,6 +15,7 @@ export default defineConfig({
         akumanomi: resolve(__dirname, "src/akuma-section/index.html"),
         buildchar: resolve(__dirname, "src/buildchar/index.html"),
         charactersheet: resolve(__dirname, "src/buildchar/charactersheet.html"),
+        aboutus: resolve(__dirname, "src/aboutus/index.html"),
       },
     },
   },
